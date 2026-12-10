@@ -1,0 +1,57 @@
+name: Déploiement Guichet Réseau PPD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier-et-deployer:
+    name: Vérifier puis déployer sur XAMPP
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Vérifier la syntaxe PHP
+        shell: pwsh
+        run: |
+          $php = 'C:\Users\6712343A\Downloads\xampp\php\php.exe'
+
+          if (-not (Test-Path $php)) {
+            throw "PHP XAMPP introuvable : $php"
+          }
+
+          $fichiersPhp = Get-ChildItem -Path $env:GITHUB_WORKSPACE -Recurse -Filter *.php -File
+
+          foreach ($fichier in $fichiersPhp) {
+            Write-Host "Vérification : $($fichier.FullName)"
+            & $php -l $fichier.FullName
+
+            if ($LASTEXITCODE -ne 0) {
+              throw "Erreur de syntaxe PHP : $($fichier.FullName)"
+            }
+          }
+
+      - name: Déployer vers XAMPP
+        shell: pwsh
+        run: |
+          $source = $env:GITHUB_WORKSPACE
+          $cible = 'C:\Users\6712343A\Downloads\xampp\htdocs\guichet-reseau-ppd'
+
+          New-Item -ItemType Directory -Force -Path $cible | Out-Null
+
+          robocopy $source $cible /E /COPY:DAT /DCOPY:DAT /R:2 /W:2 `
+            /XD .git .github `
+            /XF config.php .env
+
+          if ($LASTEXITCODE -ge 8) {
+            throw "Erreur Robocopy : code $LASTEXITCODE"
+          }
+
+          Write-Host "Déploiement terminé."
