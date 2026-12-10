@@ -1,0 +1,36 @@
+body { background:#fff; color:#0f172a; font-family:"Segoe UI",Arial,Helvetica,sans-serif; font-size:12px; overflow:hidden; }
+.guichet-app { height:100vh; padding:12px 16px 8px; display:flex; flex-direction:column; gap:8px; }
+.titlebar { display:flex; align-items:center; justify-content:space-between; padding-bottom:4px; }
+.title-actions { display:flex; gap:8px; }
+h1 { color:#1d4ed8; font-size:18px; font-weight:700; letter-spacing:-.01em; margin:0; line-height:24px; }
+.btn { border-radius:6px; box-shadow:none; font-weight:600; transition:background-color .12s,box-shadow .12s,border-color .12s; }
+.button-icon { font-size:15px; line-height:1; margin-right:4px; }
+.btn-design-primary { color:#fff; background:#1d4ed8; border-color:#1d4ed8; }
+.btn-design-primary:hover { color:#fff; background:#1e40af; border-color:#1e40af; }
+.btn-design-secondary { color:#1d4ed8; background:#fff; border-color:#1d4ed8; }
+.btn-design-secondary:hover { color:#1e40af; background:#eff6ff; border-color:#1d4ed8; }
+.compact-alert { padding:5px 10px; margin:0 0 6px; font-size:12px; }
+.request-form { flex:0 0 auto; }
+.form-topline { margin-bottom:8px; }
+.form-topline label { font-weight:700; white-space:nowrap; margin-right:6px; }
+.form-topline .form-control, .form-topline .form-select { width:auto; flex:1 1 auto; min-width:0; }
+.form-topline .col-md-2 label { font-size:11px; }
+.input-band { display:flex; align-items:stretch; gap:8px; margin-bottom:8px; }
+.input-band label { flex:0 0 70px; font-weight:600; padding-top:4px; }
+.input-band textarea { resize:vertical; font-size:12px; line-height:1.35; border-color:#cbd5e1; }
+#sujet { height:150px; }
+#actions { height:175px; }
+.toolbar { min-height:33px; display:flex; align-items:center; justify-content:space-between; margin:2px 0 0; }
+.filter-group { display:flex; align-items:center; gap:12px; color:#1d4ed8; font-size:14px; font-weight:600; }
+.status-tabs { display:flex; align-items:center; gap:4px; }
+.status-tabs a { color:#0f172a; background:#fff; border:1px solid #cbd5e1; border-radius:5px; font-size:11px; font-weight:600; line-height:24px; padding:0 8px; text-decoration:none; }
+.status-tabs a:hover { background:#f1f5f9; color:#1d4ed8; }.status-tabs a.active { background:#1d4ed8; border-color:#1d4ed8; color:#fff; }.status-tabs small { font-size:10px; font-weight:700; margin-left:3px; opacity:.85; }
+.button-group { display:flex; gap:10px; }
+.button-group .btn { min-width:110px; font-weight:600; font-size:12px; }
+.requests-table { flex:1 1 auto; min-height:80px; border:1px solid #cbd5e1; border-radius:8px; overflow:auto; background:#fff; }
+.requests-table table { font-size:12px; }.requests-table thead { position:sticky; top:0; z-index:1; background:#f1f5f9; }.requests-table th { color:#475569; font-weight:600; border-bottom:1px solid #cbd5e1; white-space:nowrap; padding:7px 12px; }.requests-table td { padding:7px 12px; vertical-align:middle; border-color:#e2e8f0; line-height:1.25; }
+.requests-table th:nth-child(1) { width:190px; }.requests-table th:nth-child(2) { width:110px; }.requests-table th:nth-child(4) { width:180px; }.requests-table th:nth-child(5) { width:95px; }
+.request-row { cursor:pointer; }.request-row:hover td { background:#f8fafc; }.request-row.active td { background:#eff6ff !important; color:#0f172a; }
+.mono-date { color:#475569; font-family:Consolas,"Courier New",monospace; font-size:11px; }
+.status-badge { display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:2px 8px; font-size:11px; font-weight:600; white-space:nowrap; }.status-badge i { width:6px; height:6px; border-radius:50%; background:currentColor; }.status-en-cours { color:#1d4ed8; background:#eff6ff; }.status-a-lancer { color:#475569; background:#f1f5f9; }.status-en-attente { color:#a16207; background:#fefce8; }.status-bloque { color:#dc2626; background:#fef2f2; }.status-clos { color:#15803d; background:#f0fdf4; }
+@media (max-width:900px) { body { overflow:auto; }.guichet-app { height:auto; min-height:100vh; padding:12px; } h1 { font-size:18px; } #sujet { height:180px; } #actions { height:210px; } .toolbar { align-items:flex-start; gap:8px; flex-direction:column; }.filter-group { align-items:flex-start; flex-direction:column; gap:3px; }.status-tabs { flex-wrap:wrap; }.requests-table { min-height:260px; }.input-band label { flex-basis:55px; }.titlebar { align-items:flex-start; gap:8px; flex-direction:column; } }
