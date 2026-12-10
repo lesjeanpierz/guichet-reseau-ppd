@@ -39,7 +39,7 @@ jobs:
           }
 
       - name: Déployer vers XAMPP
-        shell: pwsh
+        shell: powershell
         run: |
           $source = $env:GITHUB_WORKSPACE
           $cible = 'C:\Users\6712343A\Downloads\xampp\htdocs\guichet-reseau-ppd'
