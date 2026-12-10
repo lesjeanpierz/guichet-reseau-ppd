@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Vérifier la syntaxe PHP
-        shell: pwsh
+        shell: powershell
         run: |
           $php = 'C:\Users\6712343A\Downloads\xampp\php\php.exe'
 
