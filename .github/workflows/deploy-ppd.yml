@@ -50,8 +50,11 @@ jobs:
             /XD .git .github `
             /XF config.php .env
 
+          $codeRobocopy = $LASTEXITCODE
+
           if ($LASTEXITCODE -ge 8) {
-            throw "Erreur Robocopy : code $LASTEXITCODE"
+            throw "Erreur Robocopy : code $codeRobocopy"
           }
 
-          Write-Host "Déploiement terminé."
+          Write-Host "Déploiement terminé. Code Robocopy : $codeRobocopy"
+          exit 0
